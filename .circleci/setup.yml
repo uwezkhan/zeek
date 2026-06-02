@@ -28,6 +28,7 @@ workflows:
       or:
         - equal: [ "pull_request", << pipeline.event.name >> ]
         - equal: [ master, << pipeline.git.branch >> ]
+        - equal: [ topic/timw/circleci-docker-image-builds, << pipeline.git.branch >> ]
         - matches:
             pattern: "^release/.*"
             value: << pipeline.git.branch >>
